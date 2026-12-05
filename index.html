@@ -772,6 +772,8 @@ body.talking .tix .buddy .bdot{animation:bpulse .5s ease-in-out infinite alterna
 #bubble.compact .msg{margin:0;padding:0;background:none;border:0;box-shadow:none;font-size:14px;line-height:1.45}
 #bubble.compact::after{left:-6px;bottom:18px;width:14px;height:14px;border-radius:0 0 0 4px;box-shadow:-3px 3px 5px -3px rgba(0,0,0,.25)}
 #bubble.compact .log::after{content:"Tap to chat \2192";display:block;margin-top:6px;font:700 11px Inter,sans-serif;letter-spacing:.02em;color:#6d4fd8}
+/* phones: no Buddy (bubble, floating orb, room hotspot, captions) */
+@media (pointer:coarse){#bubble,#mini,#buddyHit,#cc{display:none!important}}
 /* phones: comfortable tap targets */
 @media (pointer:coarse){
   .lede .rm{padding:8px 2px;margin:-8px 0}
@@ -1007,7 +1009,7 @@ const rg=$('#ring');rg.style.left=HOT.C[0]+'%';rg.style.top=HOT.C[1]+'%';const x
 
 /* desk phone buzzing: 3-DOF spring-damper (x, y, tilt) driven by an eccentric-motor force in bursts */
 (function(){const el=document.getElementById('buzz');if(!el)return;if(V==='B'){el.remove();return}
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches||matchMedia('(pointer:coarse)').matches)return;
   const K=5200,Z=.16,C=2*Z*Math.sqrt(K),KR=4200,CR=2*.2*Math.sqrt(KR);
   const PAT=[[1,420],[0,180],[1,420],[0,1900]];/* buzz, gap, buzz, rest (ms) */
   let x=0,vx=0,y=0,vy=0,a=0,va=0,ph=0,seg=0,segT=0,amp=0,last=performance.now(),run=true;
@@ -1131,7 +1133,7 @@ el.innerHTML=`<div class="ch"><i></i><i></i><i></i><b>hero.js</b></div><div clas
 R.appendChild(el);const pre=el.querySelector('pre'),pimg=el.querySelector('.prev img'),pvid=el.querySelector('.prev video'),purl=el.querySelector('.prev .bar span');
 const sites=free.filter(f=>f[3]);let si=0;
 const show=()=>{const f=sites[si%sites.length];pimg.src=`assets/fl/${f[2]}.jpg`;purl.textContent=f[3].replace(/^https?:\/\//,'').replace(/\/$/,'');
-  pvid.style.opacity=0;if(reduce||NOVID.has(f[2]))return;pvid.src=`assets/fl/${f[2]}.mp4`;pvid.oncanplay=()=>{pvid.style.opacity=1;pvid.play().catch(()=>{})};pvid.load()};
+  pvid.style.opacity=0;if(reduce||NOVID.has(f[2])||matchMedia('(pointer:coarse)').matches)return;pvid.src=`assets/fl/${f[2]}.mp4`;pvid.oncanplay=()=>{pvid.style.opacity=1;pvid.play().catch(()=>{})};pvid.load()};
 show();setInterval(()=>{if(document.hidden||view!=='room')return;si++;show()},9000);
 let n=0,hold=0;
 const draw=()=>{const vis=SRC.slice(0,n).split('\n');pre.innerHTML=vis.map((l,i)=>`<span class="l">${hl(l)}${i===vis.length-1?'<span class="cur"></span>':''}</span>`).join('')};
@@ -1547,7 +1549,7 @@ let building=null;const _build=build;build=()=>building||(building=_build());
 window.LAN={async show(){if(!L||!L.length){const pre=!!building;await build();if(!pre)return}L.forEach((l,n)=>setTimeout(()=>l.reset(n%2?-1:1),n*90))}};
 if(window.LAN_WANT)LAN.show();
 /* build the 3D badges quietly after the room has loaded, so opening Experience is instant */
-const pre=()=>{if(!L)build()};
+const pre=()=>{if(!L&&!matchMedia('(pointer:coarse)').matches)build()};
 const idle=window.requestIdleCallback||(f=>setTimeout(f,1));
 if(document.readyState==='complete')setTimeout(()=>idle(pre,{timeout:4000}),2500);else addEventListener('load',()=>setTimeout(()=>idle(pre,{timeout:4000}),2500));
 </script>
