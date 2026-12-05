@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>/* phones held sideways: lay the page out on a ~25% wider canvas so every element shows ~20% smaller; short side kept under 500px so the phone-landscape rules still apply. Portrait, tablets and desktop untouched. */
-(function(){var m=document.querySelector('meta[name=viewport]'),D='width=device-width, initial-scale=1';function f(){var a=screen.width,b=screen.height,s=Math.min(a,b),L=Math.max(a,b),c=D;if(matchMedia('(pointer:coarse)').matches&&s<500&&(window.orientation===90||window.orientation===-90||(screen.orientation&&/landscape/.test(screen.orientation.type)))){var k=Math.min(1.25,490/s);c='width='+Math.round(L*k)}if(m.getAttribute('content')!==c)m.setAttribute('content',c)}f();addEventListener('orientationchange',function(){setTimeout(f,60)});if(screen.orientation&&screen.orientation.addEventListener)screen.orientation.addEventListener('change',f)})();</script>
+(function(){var m=document.querySelector('meta[name=viewport]'),D='width=device-width, initial-scale=1';function f(){var a=screen.width,b=screen.height,s=Math.min(a,b),L=Math.max(a,b),c=D;if(matchMedia('(pointer:coarse)').matches&&s<500&&(window.orientation===90||window.orientation===-90||(screen.orientation&&/landscape/.test(screen.orientation.type)))){var k=Math.min(1.25,490/s),z=(1/k).toFixed(3);c='width='+Math.round(L*k)+', initial-scale='+z+', minimum-scale='+z}if(m.getAttribute('content')!==c)m.setAttribute('content',c)}f();addEventListener('orientationchange',function(){setTimeout(f,60)});if(screen.orientation&&screen.orientation.addEventListener)screen.orientation.addEventListener('change',f)})();</script>
 <title>Jai Anklesaria</title>
 <meta name="description" content="Jai Anklesaria, Product Designer and UX Researcher. Step into the desk.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600;700&family=Doto:ROND,wght@0,900&family=Noto+Sans+Devanagari:wght@700&display=swap" rel="stylesheet">
@@ -799,6 +799,19 @@ body.talking .tix .buddy .bdot{animation:bpulse .5s ease-in-out infinite alterna
   nav,.pill,.hot .tag,#backBtn,.exnav button,.exnav span{backdrop-filter:none;-webkit-backdrop-filter:none}
 }
 
+/* phones held sideways: compact sections (case studies, freelance, experience, story, contact) */
+@media (pointer:coarse) and (max-height:500px) and (orientation:landscape){
+  .chrome{height:32px;padding:0 12px;gap:10px}.chrome .ttl{font-size:11px}.lights i,.lights .close{width:10px;height:10px}
+  .cs{grid-template-columns:140px 1fr}.cs aside{padding:10px 8px;font-size:11.5px}.cs aside h6{font-size:10px;margin:0 0 4px 6px}.cs aside button{padding:5px 8px}
+  .cs main,.fl main{padding:12px 16px 14px}.cs .hd{margin-bottom:10px}.cs .hd h2{font-size:18px}.cs .hd p{font-size:11.5px;margin-top:2px}.cs .hd .ct{font-size:10.5px}
+  .cards{grid-template-columns:repeat(4,1fr);gap:10px}
+  .wk{border-radius:10px}.wk-bd{padding:9px 10px 10px;gap:5px}.wk-ey{font-size:8.5px;letter-spacing:.1em}.wk-tt{font-size:13px}.wk-ds{font-size:11px;line-height:1.45}.wk-rl{font-size:10.5px}.wk-rl b{font-size:8.5px}
+  .flx{gap:14px}.idx button{padding:7px 8px 7px 10px;grid-template-columns:24px 1fr 14px;gap:8px}.idx b{font-size:12px}.idx small{font-size:10.5px}.idx .n{font-size:10px}
+  .meta b{font-size:14px}.meta em{font-size:11px}.meta .url{font-size:10px}.stage{gap:8px}.stage .meta .wbtn{min-height:32px;font-size:11.5px;padding:5px 10px}
+  .panel .btn.back,#p-contact .back,#p-experience .exback{padding:6px 12px;font-size:11.5px}
+  .exhead h2{font-size:20px}.cvlink{padding:5px 11px;font-size:11.5px;margin-top:4px}
+  #p-contact h2{font-size:38px}#p-contact p{font-size:12.5px;margin:8px auto;max-width:520px}#p-contact .btn{padding:8px 16px;font-size:12.5px}
+}
 /* phones: nothing heavy painted behind open sections (blurred room caused flicker) */
 @media (pointer:coarse){
   body.zoomed:not(.zx) #stage{visibility:hidden;filter:none!important}
@@ -1362,7 +1375,7 @@ function sayLeg(i,auto){stop=i;legEls.forEach((e,j)=>e.classList.toggle('on',j==
   tkSay.textContent=i<0?"All aboard! This is Jai's journey. Hover over any stop to hear about it.":i>=LEGORD.length?"Last part of the ticket: what Jai brings on board.":LEGORD[i].say;
   body.classList.add('talking');clearTimeout(st._t);st._t=setTimeout(()=>body.classList.remove('talking'),1800);
   clearTimeout(rideT);if(auto&&i<LEGORD.length)rideT=setTimeout(()=>sayLeg(i+1,true),i<0?2200:4200)}
-function fitTk(){const t=st.querySelector('.tix');t.style.zoom=1;if(matchMedia('(pointer:coarse) and (max-height:500px) and (orientation:landscape)').matches){t.style.zoom=.62;return}if(innerWidth<900)return;const avail=innerHeight-8,h=t.scrollHeight;if(h>avail)t.style.zoom=Math.max(.8,avail/h)}
+function fitTk(){const t=st.querySelector('.tix');t.style.zoom=1;if(matchMedia('(pointer:coarse) and (max-height:500px) and (orientation:landscape)').matches){t.style.zoom=innerHeight<420?.5:.62;return}if(innerWidth<900)return;const avail=innerHeight-8,h=t.scrollHeight;if(h>avail)t.style.zoom=Math.max(.8,avail/h)}
 addEventListener('resize',()=>{if(body.classList.contains('story'))fitTk()});
 function board(){fitTk();st.scrollTop=0;st.classList.remove('go');void st.offsetWidth;st.classList.add('go');sayLeg(-1,false);enterTicket();clearTimeout(rideT);}
 legEls.forEach((e,i)=>{const pick=()=>sayLeg(i,false);e.addEventListener('mouseenter',pick);e.addEventListener('focus',pick);e.addEventListener('click',pick)});
