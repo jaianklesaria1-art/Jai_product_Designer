@@ -1185,7 +1185,7 @@ function project(s,corners){ // corners: TL,TR,BL,BR in stage px
 const cornersPx=k=>SCREENS[k].map(([x,y])=>[SW*x/100,SH*y/100]);
 function fit(){const W=innerWidth,H=innerHeight;
   if(W/H>AR){SW=W;SH=W/AR}else{SH=H;SW=H*AR}
-  const bias=W<900?.74:.5;SX=(W-SW)*bias;SY=(H-SH)/2;
+  const bias=W<900?.74:.5;SX=(W-SW)*bias;SY=(H-SH)/2;if(SH>H)SY=Math.min(0,SY+Math.min(40,(SH-H)/2));/* wide, short screens (phone sideways with the address bar): drop the room so the monitors clear the menu */
   Object.assign(stage.style,{width:SW+'px',height:SH+'px',left:SX+'px',top:SY+'px'});
   project(SCR.L,cornersPx('L'));project(SCR.R,cornersPx('R'));
   if(view!=='room'&&view!=='story')zoomTo(view);
