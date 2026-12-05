@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>/* phones held sideways: lay the page out on a ~25% wider canvas so every element shows ~20% smaller; short side kept under 500px so the phone-landscape rules still apply. Portrait, tablets and desktop untouched. */
-(function(){var m=document.querySelector('meta[name=viewport]'),D='width=device-width, initial-scale=1';function f(){var a=screen.width,b=screen.height,s=Math.min(a,b),L=Math.max(a,b),c=D;if(matchMedia('(pointer:coarse)').matches&&s<500&&(window.orientation===90||window.orientation===-90||(screen.orientation&&/landscape/.test(screen.orientation.type)))){var k=Math.min(1.25,490/s),z=(1/k).toFixed(3);c='width='+Math.round(L*k)+', initial-scale='+z+', minimum-scale='+z}if(m.getAttribute('content')!==c)m.setAttribute('content',c)}f();addEventListener('orientationchange',function(){setTimeout(f,60)});if(screen.orientation&&screen.orientation.addEventListener)screen.orientation.addEventListener('change',f)})();</script>
+(function(){var m=document.querySelector('meta[name=viewport]'),D='width=device-width, initial-scale=1';function f(){var a=screen.width,b=screen.height,s=Math.min(a,b),L=Math.max(a,b),c=D;if(matchMedia('(pointer:coarse)').matches&&s<500&&(window.orientation===90||window.orientation===-90||(screen.orientation&&/landscape/.test(screen.orientation.type)))){var k=Math.min(1.25,490/s),z=(1/k).toFixed(3);c='width=device-width, initial-scale='+z+', minimum-scale='+z}if(m.getAttribute('content')!==c)m.setAttribute('content',c)}f();addEventListener('orientationchange',function(){setTimeout(f,60)});if(screen.orientation&&screen.orientation.addEventListener)screen.orientation.addEventListener('change',f)})();</script>
 <title>Jai Anklesaria</title>
 <meta name="description" content="Jai Anklesaria, Product Designer and UX Researcher. Step into the desk.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600;700&family=Doto:ROND,wght@0,900&family=Noto+Sans+Devanagari:wght@700&display=swap" rel="stylesheet">
@@ -1245,7 +1245,7 @@ const LINES={
     back:["Welcome back. Have a look around.",null]}
 }[V];
 $('#who').textContent=V==='A'?'Buddy':'Jai';bh.setAttribute('aria-label',V==='A'?'Talk to Buddy':'Talk to Jai');
-const audio=new Audio();audio.preload='none';
+const audio=new Audio();audio.preload='none';if(matchMedia('(pointer:coarse)').matches)audio.play=()=>Promise.resolve();/* phones: Buddy never speaks */
 audio.addEventListener('play',()=>body.classList.add('talking'));
 ['pause','ended'].forEach(e=>audio.addEventListener(e,()=>body.classList.remove('talking')));
 const bubble=$('#bubble'),sayEl=$('#say');let typing,hideT;
@@ -1426,7 +1426,7 @@ $$('#enter button').forEach(b=>b.addEventListener('click',()=>{
   if(V==='A'){loadVid($('#roomVid'),C.vid,true);setTimeout(()=>say('room'),reduce?0:900)}
   else if(reduce){turnDone()}
   else{setTimeout(()=>loadVid($('#roomVid'),C.vid,false,turnDone),500);setTimeout(turnDone,9000)}
-  Object.values(LINES).forEach(([,f])=>{if(!f)return;const l=document.createElement('link');l.rel='prefetch';l.href=`assets/${f}.mp3`;document.head.appendChild(l)});
+  Object.values(LINES).forEach(([,f])=>{if(!f||matchMedia('(pointer:coarse)').matches)return;const l=document.createElement('link');l.rel='prefetch';l.href=`assets/${f}.mp3`;document.head.appendChild(l)});
 }));
 
 
