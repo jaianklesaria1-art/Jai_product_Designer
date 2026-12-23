@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jaiproductdesigner.netlify.app/sitemap.xml
