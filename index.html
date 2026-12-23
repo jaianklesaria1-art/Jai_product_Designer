@@ -1090,9 +1090,9 @@ const free=[
  ['ADGOAT','Website build','adgoat','https://adgoat.in/',null],
  ['Singh Sound','Film sound equipment rental','singhsound','https://singhsound.netlify.app/',null],
  ['Align and Restore','Physiotherapy clinic website','alignrestore',null,null],
- ['Rolling Mills','Brewery &amp; taproom website','rollingmills',null,null],
+ ['Rolling Mills','Brewery &amp; taproom website','rollingmills','https://rollingmills.co/',null],
  ['unorgnl.','Clothing e-commerce site','unorgnl',null,null]];
-const NOVID=new Set(['singhsound','alignrestore','rollingmills','unorgnl']);
+const NOVID=new Set(['singhsound','alignrestore','unorgnl']);
 const tags=['Audit + redesign','Accessibility audit','Research study','XR research','App design','Feature redesign'];
 const chrome=(t,sub)=>`<div class="chrome"><span class="lights"><button class="close" data-go="room" aria-label="Close ${t} and go back to the desk" title="Close"></button><i></i><i></i></span><span class="ttl">${t}<small>${sub}</small></span><span class="sp"></span></div>`;
 const caseHTML=`<div class="win">${chrome('Case studies',cases.length+' items')}<div class="cs"><aside><h6>Portfolio</h6><button class="on">Case studies <span>${cases.length}</span></button><button data-go="freelance">Freelance <span>${free.length}</span></button><button data-go="experience">Experience <span>5</span></button><button data-go="contact">Contact</button></aside>
